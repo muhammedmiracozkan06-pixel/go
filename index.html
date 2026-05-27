@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönlendiriliyor...</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .loader {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="loader">
+        <h2>Please wait...</h2>
+        <p>loading...</p>
+    </div>
+
+    <script>
+        // Adres çubuğundaki yolu alır ve temizler
+        const path = window.location.pathname.toLowerCase().trim().replace(/\/$/, "");
+
+        // Yönlendirme kuralları
+        if (path === "" || path === "/") {
+            window.location.href = "https://google.com";
+        } else if (path.endsWith('/flex')) {
+            window.location.href = "https://vercel.app";
+        } else if (path.endsWith('/wmail')) {
+            window.location.href = "https://vercel.app";
+        } else if (path.endsWith('/developers')) {
+            window.location.href = "https://vercel.app/developers";
+        } else {
+            document.body.innerHTML = "<div class='loader'><h2>404 - Sayfa Bulunamadı</h2><p>Lütfen geçerli bir uzantı girin (/flex, /wmail veya /developers).</p></div>";
+        }
+    </script>
+</body>
+</html>
